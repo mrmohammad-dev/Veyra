@@ -1,0 +1,972 @@
+.entryPage {
+  min-height: 100dvh;
+  background: #fffcf6;
+  display: grid;
+  grid-template-columns: 48fr 52fr;
+  direction: rtl;
+}
+.entryForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0 auto;
+  width: min(78%, 470px);
+  padding: clamp(23px, 5vh, 58px) 0 30px;
+}
+.entryTop,
+.entryFoot,
+.posterLabel,
+.passbox,
+.join,
+.secret,
+.person,
+.panel h2,
+.onboarding,
+.subTop,
+.subTop div,
+.infoLine,
+.voucherHead,
+.vrow,
+.secure,
+.accept,
+.stats,
+.paid {
+  display: flex;
+  align-items: center;
+}
+.entryTop,
+.posterLabel,
+.person,
+.secret,
+.vrow,
+.subTop,
+.stats {
+  justify-content: space-between;
+}
+.entryTop .logo {
+  color: #19343f;
+  font-size: 26px;
+}
+.entryTop .logo img {
+  width: 42px;
+}
+.entryTop button {
+  font-size: 13px;
+  border-bottom: 1px solid #aeb9b6;
+  padding: 4px 0;
+}
+.signin {
+  padding: 42px 0;
+  width: 95%;
+  margin: 0 auto;
+}
+.signin h1 {
+  font-size: 30px;
+  font-weight: 840;
+  letter-spacing: -0.7px;
+  margin: 24px 0 4px;
+  color: #18323c;
+}
+.signin p,
+.panel .hint,
+.termsBody p,
+.noPayments {
+  font-size: 14px;
+  color: #566971;
+  line-height: 2;
+  margin: 0 0 20px;
+}
+.switcher {
+  display: flex;
+  gap: 26px;
+  border-bottom: 1px solid #deddd5;
+}
+.switcher button {
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 60px;
+  color: #69777a;
+  padding: 0 2px 9px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.switcher button[aria-pressed="true"] {
+  border-color: #d94c19;
+  color: #1c313d;
+}
+.signin input,
+.signin select,
+.panel input {
+  background: #fff;
+  border-radius: 6px;
+  border-color: #cdd3cf;
+  margin: 6px 0 15px;
+  height: 46px;
+}
+.signin input:placeholder-shown {
+  text-align: right;
+}
+.signin input::placeholder,
+.panel input::placeholder {
+  font-size: 13px;
+  color: #788589;
+  font-weight: 430;
+}
+.signin label {
+  font-size: 13.5px;
+}
+.passbox {
+  position: relative;
+}
+.passbox input {
+  padding-right: 44px;
+}
+.passbox button {
+  position: absolute;
+  right: 5px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+  color: #51636b;
+}
+.entryPage .block,
+.voucher .block {
+  min-height: 47px;
+  font-size: 15px;
+}
+.entryPage .block {
+  margin-top: 7px;
+  justify-content: space-between;
+  padding-inline: 20px;
+}
+.join {
+  font-size: 13px;
+  color: #395360;
+  font-weight: 560;
+  width: 100%;
+  margin-top: 24px;
+  min-height: 32px;
+}
+.join svg {
+  width: 16px;
+}
+.recoverLink {
+  margin-bottom: 13px;
+}
+.entryFoot {
+  gap: 7px;
+}
+.entryFoot svg {
+  width: 15px;
+}
+.poster {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  background: #f2ebda;
+  background-image: radial-gradient(#655c4412 0.9px, transparent 1px);
+  background-size: 5px 5px;
+  padding: clamp(25px, 6vh, 60px) 0 clamp(45px, 9vh, 110px);
+  border-right: 1px solid #d5cfbf;
+  color: #183640;
+  overflow: hidden;
+}
+.poster:before,
+.poster:after {
+  position: absolute;
+  content: "";
+  top: 18px;
+  bottom: 18px;
+  inset-inline: 18px;
+  border: 1px solid #24465138;
+  pointer-events: none;
+}
+.poster:after {
+  inset: 22px;
+  border-width: 1px 0;
+  opacity: 0.5;
+}
+.posterLabel {
+  width: 84%;
+  font-weight: 550;
+  font-size: 14px;
+  letter-spacing: -0.15px;
+}
+.posterLabel span,
+.voucherHead span {
+  font:
+    13px ui-monospace,
+    monospace;
+  letter-spacing: 1.5px;
+}
+.posterLabel:before {
+  content: "";
+  height: 11px;
+  width: 43px;
+  background: repeating-linear-gradient(
+    115deg,
+    #c6522c 0 3px,
+    transparent 3px 6px
+  );
+  margin-left: 10px;
+}
+.posterLabel span {
+  margin-right: auto;
+}
+svg.shopfront {
+  width: min(87%, 680px);
+  height: auto;
+  max-height: 60dvh;
+  stroke-width: 2;
+}
+.caption {
+  text-align: center;
+}
+.caption strong {
+  display: block;
+  font-size: clamp(22px, 2.4vw, 36px);
+  font-weight: 870;
+}
+.caption span {
+  font-size: 16px;
+}
+.secret {
+  gap: 8px;
+  color: #0b4e47;
+  border: 1px dashed #7cafa3;
+  background: #f0f7f4;
+  padding: 9px 14px;
+  border-radius: 7px;
+  margin: 12px 0 20px;
+}
+.secret code {
+  user-select: all;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.4px;
+}
+.recovery > svg {
+  width: 34px;
+  height: 34px;
+  color: #b24a1f;
+  margin-bottom: 12px;
+}
+.recovery h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+.recovery p {
+  font-size: 14px;
+  color: #485e64;
+  margin-top: 8px;
+}
+.waiting {
+  display: block;
+  font-weight: 600;
+  margin: 8px 0;
+  color: #516472;
+}
+.businessBar .wrap {
+  gap: 20px;
+}
+.businessBar nav {
+  gap: 3px;
+}
+.businessBar nav button {
+  padding-inline: 13px;
+}
+.membership {
+  font-size: 13px;
+  color: #ffe1c9;
+  border: 1px solid #c1a68d88;
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+.membership svg {
+  color: #ff945f;
+  width: 16px;
+}
+.businessBar .store {
+  max-width: 175px;
+}
+.businessBar + main > .banner {
+  margin-top: 20px;
+}
+.onboarding {
+  gap: 12px;
+  padding: 12px 18px;
+  font-size: 13px;
+  background: #fffbef;
+  border: 1px solid #e7dcc0;
+  border-radius: 9px;
+  margin-bottom: 18px;
+  color: #564a31;
+}
+.onboarding strong {
+  border-left: 1px solid #dad0b6;
+  padding-left: 13px;
+  overflow-wrap: anywhere;
+}
+.onboarding button {
+  margin-right: auto;
+  min-height: 30px;
+}
+.records .record:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.preferences,
+.invoiceGrid {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  margin-bottom: 38px;
+}
+.preferences > div {
+  display: grid;
+  gap: 22px;
+}
+.panel {
+  padding: 24px;
+  min-width: 0;
+}
+.panel h2,
+.panel .actions {
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.panel h2 {
+  margin-bottom: 16px;
+}
+.panel .hint {
+  font-size: 13px;
+  margin: 13px 0;
+}
+.panel .actions,
+.panel > .dark,
+.panel > .link {
+  margin-top: 18px;
+}
+.person {
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.person > span {
+  color: #4d626d;
+  font-size: 13px;
+}
+.person bdi {
+  font-weight: 620;
+  font-size: 14px;
+}
+.invoiceGrid {
+  grid-template-columns: minmax(0, 1.72fr) minmax(325px, 1fr);
+  margin-bottom: 24px;
+}
+.billing,
+.reports {
+  margin: 0 auto 36px;
+  max-width: 1130px;
+}
+.businessBar + main:has(.billing) .pagehead,
+.businessBar + main:has(.reports) .pagehead {
+  max-width: 1130px;
+  margin-inline: auto;
+}
+.terms,
+.voucher {
+  border: 1px solid #d5dfe1;
+  background: #fff;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.subTop {
+  padding: 16px 26px;
+  background: #e6eeed;
+  border-bottom: 1px solid #cededb;
+  font-weight: 520;
+  color: #145850;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.subTop > div {
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.subTop strong {
+  font-size: 13px;
+}
+.subTop i {
+  width: 1px;
+  height: 15px;
+  background: #afc3c0;
+}
+.signal {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #198063;
+  box-shadow: 0 0 0 4px #19806313;
+  flex-shrink: 0;
+}
+.stopped {
+  background: #a63113;
+}
+.termsBody {
+  padding: 24px 26px 19px;
+}
+.termsBody h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+.termsBody p {
+  font-size: 13px;
+  line-height: 1.95;
+}
+.durations {
+  display: grid;
+  gap: 10px;
+}
+.durations label {
+  cursor: pointer;
+  min-height: 73px;
+  padding: 11px 16px;
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  grid-template-columns: 20px minmax(72px, auto) 1fr auto;
+  border-radius: 8px;
+  border: 1px solid #d9e0e1;
+  background: white;
+}
+.durations label:hover {
+  border-color: #648981;
+}
+.durations label.selected {
+  border-color: #245a54;
+  box-shadow: inset 0 0 0 0.5px #245a54;
+  background: #f3f8f6;
+}
+.durations input,
+.accept input {
+  margin: 0;
+  padding: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: #175650;
+  cursor: pointer;
+  flex: none;
+}
+.durations strong {
+  font-size: 15px;
+}
+.durations small {
+  display: block;
+}
+.termPrice {
+  font-size: 12px;
+  color: #485862;
+}
+.termPrice strong {
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 760;
+}
+.saving {
+  color: #14624f;
+  font-size: 12px;
+  text-align: right;
+  font-weight: 560;
+}
+.termsBody .infoLine {
+  font-size: 12px;
+  gap: 9px;
+  margin: 19px 0 0;
+}
+.infoLine svg {
+  width: 16px;
+}
+.voucher {
+  position: relative;
+  padding-bottom: 7px;
+  border-color: #d8dfe1;
+  background: transparent;
+  border-bottom: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  filter: drop-shadow(0 3px 3px #1c283908);
+}
+.voucher:after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background:
+    linear-gradient(135deg, #fff 50%, transparent 51%) 0 0/14px 14px,
+    linear-gradient(225deg, #fff 50%, transparent 51%) 0 0/14px 14px;
+}
+.voucherHead {
+  gap: 10px;
+  padding: 19px 23px;
+  color: #fff;
+  background: #19343f;
+}
+.voucherHead > svg {
+  color: #ff8853;
+  width: 19px;
+}
+.voucherHead span {
+  color: #cfdadb;
+  margin-right: auto;
+  font-size: 11px;
+}
+.voucherBody {
+  padding: 15px 23px 20px;
+  background: white;
+}
+.vrow {
+  padding: 11px 0;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.vrow > span {
+  color: #536873;
+}
+.vrow > bdi {
+  font:
+    13px ui-monospace,
+    monospace;
+}
+.vtotal {
+  margin-top: 11px;
+  border-top: 1px dashed #a3b6b8;
+  padding: 18px 0 15px;
+  position: relative;
+}
+.vtotal:before,
+.vtotal:after {
+  content: "";
+  position: absolute;
+  background: #eff2f3;
+  border: 1px solid #d8dfe1;
+  width: 18px;
+  height: 18px;
+  top: -11px;
+  border-radius: 100%;
+}
+.vtotal:before {
+  right: -34px;
+}
+.vtotal:after {
+  left: -34px;
+}
+.vtotal strong {
+  font-size: 23px;
+  font-weight: 800;
+}
+.vtotal small {
+  color: #304650;
+}
+.accept {
+  color: #455a64;
+  font-weight: 470;
+  gap: 9px;
+  margin: 4px 0 17px;
+  font-size: 12px;
+  cursor: pointer;
+  line-height: 1.85;
+}
+.secure {
+  gap: 7px;
+  margin-top: 13px;
+  justify-content: center;
+}
+.secure svg {
+  width: 15px;
+}
+.ledger .cardtitle {
+  min-height: 57px;
+}
+.ledger h2 {
+  font-size: 16px;
+}
+.paymentRow {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.2fr 1fr auto;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 22px;
+  gap: 12px;
+}
+.paymentRow small {
+  display: block;
+}
+.paymentRow > bdi {
+  font:
+    13px ui-monospace,
+    monospace;
+  text-align: right;
+  color: #5a6c76;
+}
+.noPayments {
+  font-size: 13px;
+  text-align: center;
+  padding: 18px;
+  margin: 0;
+}
+.paid {
+  gap: 8px;
+  color: #08765c;
+  margin: 12px 0;
+}
+.paid svg {
+  width: 23px;
+  height: 23px;
+}
+.reports > .panel {
+  margin-bottom: 20px;
+}
+.reports select {
+  width: auto;
+  font-size: 13px;
+  background: #f6faf9;
+}
+.reports h2 {
+  margin-bottom: 0;
+}
+.stats {
+  gap: 20px;
+  max-width: 720px;
+  color: #52666e;
+  font-size: 13px;
+  margin-top: 23px;
+}
+.stats strong {
+  display: block;
+  color: var(--ink);
+  font-size: 22px;
+}
+svg.salesplot {
+  display: block;
+  width: 100%;
+  height: 145px;
+  margin: 16px 0 0;
+}
+.reports summary {
+  font-size: 13px;
+  font-weight: 590;
+  padding-top: 12px;
+  cursor: pointer;
+  color: #28575e;
+}
+@media (max-width: 1210px) {
+  .businessBar .wrap {
+    gap: 12px;
+  }
+  .businessBar nav button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .businessBar .store {
+    font-size: 12px;
+    max-width: 122px;
+    padding-inline: 8px 0;
+  }
+  .membership {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}
+@media (max-width: 1020px) {
+  .businessBar .wrap {
+    flex-wrap: wrap;
+    gap: 0;
+    min-height: 0;
+  }
+  .businessBar .logo {
+    height: 56px;
+  }
+  .businessBar .store {
+    margin-right: 14px;
+  }
+  .businessBar nav {
+    width: 100%;
+    order: 4;
+    justify-content: space-between;
+    height: 47px;
+    gap: 0;
+  }
+  .businessBar nav button {
+    flex-grow: 1;
+  }
+  .invoiceGrid {
+    gap: 16px;
+  }
+  .durations label {
+    gap: 9px;
+    padding-inline: 11px;
+  }
+  .termsBody {
+    padding: 19px;
+  }
+  .subTop {
+    padding: 16px 20px;
+  }
+  .entryForm {
+    width: 86%;
+  }
+}
+@media (max-width: 835px) {
+  .entryPage {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .entryForm {
+    width: min(88%, 475px);
+    padding-top: 18px;
+    padding-bottom: 25px;
+    flex: 1;
+  }
+  .signin {
+    padding: 24px 0;
+    width: 100%;
+  }
+  .signin h1 {
+    font-size: 25px;
+    margin-top: 20px;
+  }
+  .entryTop .logo {
+    font-size: 22px;
+  }
+  .entryTop .logo img {
+    width: 34px;
+  }
+  .poster {
+    height: 175px;
+    padding: 8px 0;
+    border-right: none;
+    border-top: 1px solid #ddd6c9;
+  }
+  .posterLabel,
+  .caption {
+    display: none;
+  }
+  .poster:before {
+    inset: 8px;
+  }
+  .poster:after {
+    inset: 12px;
+  }
+  svg.shopfront {
+    height: 100%;
+    width: 100%;
+  }
+  .invoiceGrid,
+  .preferences {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+  .termsBody {
+    padding: 20px;
+  }
+  .preferences > div {
+    gap: 17px;
+  }
+  .panel {
+    padding: 19px;
+  }
+  .paymentRow {
+    grid-template-columns: 1.3fr 1fr auto;
+    gap: 9px;
+  }
+  .paymentRow bdi {
+    grid-column: 1/3;
+  }
+  .paymentRow button {
+    justify-self: end;
+  }
+}
+@media (max-width: 640px) {
+  .businessBar nav button {
+    font-size: 11.5px;
+    gap: 4px;
+    padding-inline: 2px;
+  }
+  .businessBar nav svg {
+    display: none;
+  }
+  .businessBar .store {
+    margin-right: 5px;
+    max-width: 115px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    padding: 4px;
+  }
+  .businessBar .store svg {
+    display: none;
+  }
+  .businessBar .store:after {
+    content: "⌄";
+    padding-right: 4px;
+  }
+  .membership {
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .membership svg {
+    width: 14px;
+  }
+  .businessBar .logo {
+    font-size: 18px;
+  }
+  .businessBar .logo img {
+    width: 29px;
+  }
+  .businessBar + main .pagehead h1 {
+    font-size: 19px;
+  }
+  .businessBar + main .pagehead .outline {
+    font-size: 11px;
+  }
+  .termsBody {
+    padding: 16px 14px;
+  }
+  .subTop {
+    padding: 12px 16px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .subTop strong {
+    font-size: 11px;
+  }
+  .termsBody h2 {
+    font-size: 17px;
+  }
+  .termsBody p {
+    font-size: 12px;
+  }
+  .durations label {
+    grid-template-columns: 18px 1fr auto;
+    gap: 4px 9px;
+    min-height: 65px;
+  }
+  .durations label > span:nth-child(2) {
+    display: flex;
+    gap: 7px;
+    align-items: baseline;
+  }
+  .durations strong {
+    font-size: 13px;
+  }
+  .saving {
+    grid-column: 2/4;
+    grid-row: 2;
+    font-size: 11px;
+  }
+  .saving:empty {
+    display: none;
+  }
+  .termPrice {
+    grid-column: 3/4;
+    grid-row: 1;
+    font-size: 10px;
+  }
+  .termPrice strong {
+    font-size: 14px;
+  }
+  .vrow,
+  .paymentRow {
+    font-size: 13px;
+  }
+  .voucherHead {
+    padding: 14px 18px;
+  }
+  .ledger .cardtitle {
+    padding-inline: 15px;
+  }
+  .paymentRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    padding: 12px 15px;
+  }
+  .paymentRow > *:nth-child(2n) {
+    text-align: left;
+  }
+  .paymentRow bdi {
+    grid-column: auto;
+    font-size: 11px;
+  }
+  .paymentRow button {
+    justify-self: start;
+  }
+  .onboarding {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 10px 14px;
+  }
+  .onboarding strong {
+    border: none;
+  }
+  .onboarding span {
+    font-size: 12px;
+  }
+  .stats {
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .stats strong {
+    font-size: 16px;
+  }
+  .signin .pair {
+    gap: 9px;
+  }
+  .signin input,
+  .signin select {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .passbox input {
+    padding-right: 43px;
+  }
+}
+@media (max-width: 380px) {
+  .businessBar .store {
+    max-width: 89px;
+  }
+  .businessBar .logo {
+    font-size: 16px;
+  }
+  .businessBar .logo img {
+    width: 25px;
+  }
+  .membership svg {
+    display: none;
+  }
+  .businessBar nav button {
+    font-size: 11px;
+  }
+  .durations label > span:nth-child(2) {
+    display: block;
+  }
+  .pagehead {
+    flex-wrap: wrap;
+  }
+  .signin .pair {
+    grid-template-columns: 1fr;
+  }
+  .entryTop .logo {
+    font-size: 18px;
+  }
+}
