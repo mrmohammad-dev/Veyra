@@ -1,0 +1,8 @@
+<resources>
+    <style name="VeyraTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#fffcf6</item>
+        <item name="android:statusBarColor">#132634</item>
+        <item name="android:navigationBarColor">#132634</item>
+        <item name="android:colorAccent">#ce400d</item>
+    </style>
+</resources>

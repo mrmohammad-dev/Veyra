@@ -1,4 +1,4 @@
-import { Account, Portal, type Session } from "./Portal";
+import { Account, type Session } from "./Portal";
 import { Billing } from "./Billing";
 import { Reports } from "./Reports";
 import { title } from "./domain";
@@ -6,7 +6,7 @@ import { ChartNoAxesCombined, Wallet } from "lucide-react";
 import { Bill } from "./Bill";
 import { Records } from "./Records";
 import { useEffect, useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
+
 import {
   LayoutGrid,
   ClipboardList,
@@ -71,10 +71,16 @@ type Popup =
 const parse = (text: string, buyer_id: number) =>
   api<Row[]>("match", { text, buyer_id });
 
-function App({ portal }: { portal?: Session }) {
+export function App({
+  portal,
+  device,
+}: {
+  portal?: Session;
+  device?: { sector: string[]; home: () => void };
+}) {
   const owner = !portal || portal.account.role === "owner";
   const readOnly = !!portal?.account.expired;
-  const sector = portal?.sectors[portal.account.sector];
+  const sector = portal?.sectors[portal.account.sector] ?? device?.sector;
   const routes = [
     "sales",
     "orders",
@@ -370,7 +376,7 @@ function App({ portal }: { portal?: Session }) {
   };
   return (
     <>
-      <header className={portal ? "bar businessBar" : "bar"}>
+      <header className={portal || device ? "bar businessBar" : "bar"}>
         <div className="wrap">
           <div className="logo" dir="ltr">
             <img src="/static/mark.svg" alt="" />
@@ -393,7 +399,12 @@ function App({ portal }: { portal?: Session }) {
             })}
           </nav>
           <div className="spacer" />
-          {portal && owner ? (
+          {device ? (
+            <button className="membership" onClick={device.home}>
+              <Store />
+              خانه
+            </button>
+          ) : portal && owner ? (
             <button
               className="membership"
               aria-current={page === 5 ? "page" : undefined}
@@ -496,7 +507,7 @@ function App({ portal }: { portal?: Session }) {
             <Reports data={data} inventory={() => go(2)} orders={() => go(1)} />
           ) : page === 0 ? (
             <>
-              {portal &&
+              {(portal || device) &&
                 !readOnly &&
                 (!data.buyers.length || !data.parts.length) && (
                   <div className="onboarding">
@@ -585,24 +596,26 @@ function App({ portal }: { portal?: Session }) {
                           value={draft}
                           onChange={(e) => setDraft(e.target.value)}
                         />
-                        <Recorder
-                          enabled={data.voice}
-                          help={() => open("voice")}
-                          fail={setError}
-                          submit={(blob) =>
-                            void run(async () => {
-                              if (blob.size > 12 * 1024 * 1024)
-                                throw Error("حداکثر حجم صدا ۱۲ مگابایت است.");
-                              const result = await api<typeof speech>(
-                                "voice",
-                                blob,
-                              );
-                              setRecording(URL.createObjectURL(blob));
-                              setSpeech(result);
-                              open("transcript");
-                            })
-                          }
-                        />
+                        {!device && (
+                          <Recorder
+                            enabled={data.voice}
+                            help={() => open("voice")}
+                            fail={setError}
+                            submit={(blob) =>
+                              void run(async () => {
+                                if (blob.size > 12 * 1024 * 1024)
+                                  throw Error("حداکثر حجم صدا ۱۲ مگابایت است.");
+                                const result = await api<typeof speech>(
+                                  "voice",
+                                  blob,
+                                );
+                                setRecording(URL.createObjectURL(blob));
+                                setSpeech(result);
+                                open("transcript");
+                              })
+                            }
+                          />
+                        )}
                       </div>
                       <button
                         className="dark block"
@@ -846,7 +859,7 @@ function App({ portal }: { portal?: Session }) {
                   onClick={() => void run(() => download(quote))}
                 >
                   <Download />
-                  دریافت PDF
+                  {device ? "چاپ و PDF" : "دریافت PDF"}
                 </button>
                 {quote.status === "open" && !expired(quote) && (
                   <button
@@ -925,6 +938,3 @@ function App({ portal }: { portal?: Session }) {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  <Portal>{(portal) => <App portal={portal} />}</Portal>,
-);

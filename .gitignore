@@ -13,3 +13,9 @@ engine/target/
 dist/
 build/
 .env
+
+clients/windows/bin/
+clients/windows/obj/
+*.keystore
+*.p12
+*.jks

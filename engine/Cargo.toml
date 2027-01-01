@@ -6,3 +6,6 @@ publish = false
 
 [profile.release]
 strip = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]

@@ -4,9 +4,17 @@
 
 ویرا پیام فارسی مشتری را با فهرست کالای همان فروشگاه تطبیق می‌دهد. مدیر انبار و دسترسی همکاران را مدیریت می‌کند. فروشنده پیش‌فاکتور صادر می‌کند و موقع ثبت فروش، قیمت و موجودی دوباره کنترل می‌شوند. صاحب سرویس اشتراک زمان‌دار می‌فروشد.
 
-![ثبت‌نام فروشگاه در ویرا](docs/signup.png)
+## دانلود ویرا ۱.۱.۰
 
-## راه‌اندازی
+[اندروید (APK)](https://github.com/mrmohammad-dev/Veyra/releases/download/v1.1.0/Veyra-1.1.0.apk) · [نصب ویندوز ۶۴ بیتی](https://github.com/mrmohammad-dev/Veyra/releases/download/v1.1.0/Veyra-Setup-1.1.0-x64.exe) · [ویندوز بدون نصب](https://github.com/mrmohammad-dev/Veyra/releases/download/v1.1.0/Veyra-Portable-1.1.0-x64.zip)
+
+برای فروش آفلاین، گزینهٔ «روی این دستگاه» را انتخاب کنید. از صفحهٔ خانه می‌توانید پشتیبان بگیرید. برای اشتراک، فروش تیمی و امکانات صوتی، نشانی سرور HTTPS خودتان را در «اتصال به سرور» وارد کنید. حساب در مرورگر دستگاه باز می‌شود. داده‌های محلی و سرور به صورت خودکار همگام نمی‌شوند.
+
+[راهنمای نصب، انتقال داده و ساخت بسته‌ها](docs/clients.md) · [فایل‌ها و هش انتشار](https://github.com/mrmohammad-dev/Veyra/releases/tag/v1.1.0)
+
+<img src="docs/device.png" alt="انتخاب صنف فروشگاه محلی" width="275"> <img src="docs/device-sale.png" alt="سفارش فارسی در میز فروش آفلاین" width="275">
+
+## راه‌اندازی سرور
 
 از ریشهٔ پروژه اجرا کنید. نسخهٔ آزمایش‌شده روی لینوکس با Python 3.12، Rust 1.85.1 و Chromium اجرا شده است. Python 3.11 یا جدیدتر، Cargo سازگار با فایل قفل، uv و [کتابخانه‌های سیستمی WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html) لازم‌اند. در دبیان ۱۳ این کتابخانه‌ها شامل `libpango-1.0-0`، `libpangoft2-1.0-0` و `libharfbuzz-subset0` هستند. رابط وب از قبل ساخته شده است.
 

@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.mrmohammad.veyra" android:versionCode="10100" android:versionName="1.1.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <application android:allowBackup="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="false"
+        android:label="ویرا" android:icon="@drawable/veyra" android:theme="@style/VeyraTheme" android:supportsRtl="true">
+        <activity android:name=".Desk" android:exported="true" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode|screenLayout">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

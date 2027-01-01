@@ -1,0 +1,83 @@
+.device .switcher button {
+  font-size: 14px;
+}
+.device .join {
+  cursor: pointer;
+}
+.printPage {
+  margin: 18px auto;
+  padding: 24px;
+  max-width: 780px;
+  background: white;
+  color: #193441;
+  border-top: 6px solid #183541;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.printPage p,
+.printPage h2 {
+  margin-block: 12px;
+}
+.printPage h2 {
+  padding: 10px;
+  background: #edf1f2;
+}
+.printPage table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+}
+.printPage th {
+  background: #193441;
+  color: white;
+}
+.printPage th,
+.printPage td {
+  padding: 10px 5px;
+  text-align: right;
+  border-bottom: 1px solid #dae1e2;
+}
+.printPage tr {
+  break-inside: avoid;
+}
+.printActions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+@media (max-width: 500px) {
+  .printPage {
+    font-size: 12px;
+    padding: 12px;
+  }
+  .printPage td,
+  .printPage th {
+    padding: 9px 3px;
+  }
+  .device .switcher {
+    gap: 17px;
+  }
+  .device .switcher button {
+    font-size: 13px;
+  }
+}
+@media print {
+  body,
+  :root {
+    background: white;
+  }
+  .printPage {
+    font-size: 11pt;
+    margin: 0 auto;
+    padding: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .printActions {
+    display: none;
+  }
+  .printPage th {
+    color: #193441;
+    background: #d8e1e2;
+  }
+}

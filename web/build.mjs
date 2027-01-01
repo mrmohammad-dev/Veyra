@@ -2,7 +2,7 @@ import { build } from "esbuild";
 import { readFileSync, writeFileSync } from "node:fs";
 const directory = "../veyra/static/";
 await build({
-  entryPoints: ["app.tsx"],
+  entryPoints: ["browser.tsx"],
   bundle: true,
   minify: true,
   jsx: "automatic",

@@ -107,11 +107,18 @@ export function search(parts: Part[], query: string) {
 export function title(p: Pick<Part, "name" | "option1" | "option2">) {
   return [p.name, p.option1, p.option2].filter(Boolean).join(" ");
 }
+let deviceAPI: ((url: string, body?: unknown) => Promise<unknown>) | undefined;
+let devicePrint: ((q: Quote) => Promise<void>) | undefined;
+export function bindDevice(api: typeof deviceAPI, print: typeof devicePrint) {
+  deviceAPI = api;
+  devicePrint = print;
+}
 let identity = "";
 export function bindAccount(user: string) {
   identity = user;
 }
 export async function api<T>(url: string, body?: unknown): Promise<T> {
+  if (deviceAPI) return deviceAPI(url, body) as Promise<T>;
   const binary = body instanceof Blob;
   const r = await fetch("/api/" + url, {
     headers: {
@@ -134,6 +141,7 @@ export async function api<T>(url: string, body?: unknown): Promise<T> {
   return (url.endsWith("/pdf") ? r.blob() : r.json()) as Promise<T>;
 }
 export async function download(q: Quote) {
+  if (devicePrint) return devicePrint(q);
   return downloadFile("quotes/" + q.id + "/pdf", code(q) + ".pdf");
 }
 export async function downloadFile(endpoint: string, filename: string) {
