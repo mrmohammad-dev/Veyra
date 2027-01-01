@@ -2,6 +2,7 @@ package dev.mrmohammad.veyra;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Color;
@@ -10,6 +11,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.print.PrintManager;
 import android.view.WindowInsets;
+import android.view.ViewGroup;
 import android.webkit.*;
 import android.widget.FrameLayout;
 import android.widget.Toast;
@@ -34,7 +36,7 @@ public final class Desk extends Activity {
     private final class LocalTools {
         @JavascriptInterface public void printInvoice() {
             runOnUiThread(() -> {
-                if (isFinishing() || isDestroyed()) return;
+                if (web == null || isFinishing() || isDestroyed()) return;
                 PrintManager pm = (PrintManager)getSystemService(PRINT_SERVICE);
                 if (pm != null) pm.print("Veyra", web.createPrintDocumentAdapter("Veyra"), null);
                 else notifyUser("سرویس چاپ دستگاه فعال نیست.");
@@ -58,6 +60,23 @@ public final class Desk extends Activity {
     }
 
     private final class Assets extends WebViewClient {
+        @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            // Android requires the lost view to be discarded, even when retrying.
+            if (view == web) {
+                discardView();
+                if (!isFinishing() && !isDestroyed()) {
+                    new AlertDialog.Builder(Desk.this)
+                            .setTitle("نمایش صفحه متوقف شد")
+                            .setMessage("ویرا را دوباره باز کنید. اگر مشکل ادامه داشت، Android System WebView را به‌روز کنید. اطلاعات برنامه را پاک نکنید.")
+                            .setPositiveButton("تلاش دوباره", (dialog, which) -> recreate())
+                            .setNegativeButton("بستن", (dialog, which) -> finish())
+                            .setCancelable(false)
+                            .show();
+                }
+            }
+            return true;
+        }
+
         @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri uri = request.getUrl();
             String path = uri.getPath();
@@ -92,6 +111,7 @@ public final class Desk extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(255,252,246));
         FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(19,38,52));
         root.addView(web);
         root.setOnApplyWindowInsetsListener((v,insets) -> {
             if (Build.VERSION.SDK_INT >= 35) {
@@ -150,15 +170,26 @@ public final class Desk extends Activity {
         }
     }
     @Override public void onBackPressed() {
+        if (web == null) { finish(); return; }
         web.evaluateJavascript("document.querySelector('dialog[open]')!=null||document.body.matches('.printing,.inDesk,.onlineForm')", active -> {
+            if (web == null) return;
             if ("true".equals(active)) web.evaluateJavascript("window.dispatchEvent(new Event('device-back'))",null);
             else moveTaskToBack(true);
         });
     }
-    @Override protected void onDestroy() {
-        if (chooser!=null) chooser.onReceiveValue(null);
-        files.shutdown();
+    private void discardView() {
+        if (web == null) return;
+        if (chooser!=null) {
+            chooser.onReceiveValue(null);
+            chooser = null;
+        }
+        if (web.getParent() instanceof ViewGroup) ((ViewGroup)web.getParent()).removeView(web);
         web.destroy();
+        web = null;
+    }
+    @Override protected void onDestroy() {
+        discardView();
+        files.shutdown();
         super.onDestroy();
     }
 }
