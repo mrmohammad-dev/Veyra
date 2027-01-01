@@ -6,11 +6,11 @@
 
 ## دانلود ویرا ۱.۱.۰
 
-[اندروید (APK)](https://github.com/mrmohammad-dev/Veyra/releases/download/v1.1.0/Veyra-1.1.0.apk) · [نصب ویندوز ۶۴ بیتی](https://github.com/mrmohammad-dev/Veyra/releases/download/v1.1.0/Veyra-Setup-1.1.0-x64.exe) · [ویندوز بدون نصب](https://github.com/mrmohammad-dev/Veyra/releases/download/v1.1.0/Veyra-Portable-1.1.0-x64.zip)
+[اندروید (APK)](https://raw.githubusercontent.com/mrmohammad-dev/Veyra/0369733c30b1dd4c38fa197854fe766433c01e69/1.1.0/Veyra-1.1.0.apk) · [نصب ویندوز ۶۴ بیتی](https://raw.githubusercontent.com/mrmohammad-dev/Veyra/0369733c30b1dd4c38fa197854fe766433c01e69/1.1.0/Veyra-Setup-1.1.0-x64.exe) · [ویندوز بدون نصب](https://raw.githubusercontent.com/mrmohammad-dev/Veyra/0369733c30b1dd4c38fa197854fe766433c01e69/1.1.0/Veyra-Portable-1.1.0-x64.zip)
 
 برای فروش آفلاین، گزینهٔ «روی این دستگاه» را انتخاب کنید. از صفحهٔ خانه می‌توانید پشتیبان بگیرید. برای اشتراک، فروش تیمی و امکانات صوتی، نشانی سرور HTTPS خودتان را در «اتصال به سرور» وارد کنید. حساب در مرورگر دستگاه باز می‌شود. داده‌های محلی و سرور به صورت خودکار همگام نمی‌شوند.
 
-[راهنمای نصب، انتقال داده و ساخت بسته‌ها](docs/clients.md) · [فایل‌ها و هش انتشار](https://github.com/mrmohammad-dev/Veyra/releases/tag/v1.1.0)
+[راهنمای نصب، انتقال داده و ساخت بسته‌ها](docs/clients.md) · [بررسی هش فایل‌ها](https://raw.githubusercontent.com/mrmohammad-dev/Veyra/0369733c30b1dd4c38fa197854fe766433c01e69/1.1.0/SHA256SUMS) · [یادداشت انتشار](https://github.com/mrmohammad-dev/Veyra/releases/tag/v1.1.0)
 
 <img src="docs/device.png" alt="انتخاب صنف فروشگاه محلی" width="275"> <img src="docs/device-sale.png" alt="سفارش فارسی در میز فروش آفلاین" width="275">
 

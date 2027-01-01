@@ -2,7 +2,7 @@
 
 # ویرا روی اندروید و ویندوز
 
-[دانلود نسخهٔ ۱.۱.۰](https://github.com/mrmohammad-dev/Veyra/releases/tag/v1.1.0)
+[دریافت APK](https://raw.githubusercontent.com/mrmohammad-dev/Veyra/0369733c30b1dd4c38fa197854fe766433c01e69/1.1.0/Veyra-1.1.0.apk) · [ویندوز با نصب](https://raw.githubusercontent.com/mrmohammad-dev/Veyra/0369733c30b1dd4c38fa197854fe766433c01e69/1.1.0/Veyra-Setup-1.1.0-x64.exe) · [ویندوز بدون نصب](https://raw.githubusercontent.com/mrmohammad-dev/Veyra/0369733c30b1dd4c38fa197854fe766433c01e69/1.1.0/Veyra-Portable-1.1.0-x64.zip) · [SHA256SUMS](https://raw.githubusercontent.com/mrmohammad-dev/Veyra/0369733c30b1dd4c38fa197854fe766433c01e69/1.1.0/SHA256SUMS)
 
 * **اندروید ۸ به بالا** — Android System WebView را به‌روز کنید. فایل APK امضاشده را باز کنید و در صورت نیاز اجازهٔ نصب را فقط به همان برنامهٔ دانلودکننده بدهید. برنامه برای فروش محلی دسترسی اینترنت نمی‌خواهد.
 * **ویندوز ۱۰ یا ۱۱، معماری x64** — ‎.NET Framework 4.8 و [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) لازم‌اند. نصب‌کننده برای حساب فعلی کاربر است. برای اجرای بدون نصب، همهٔ فایل‌های ZIP را استخراج کنید و `Veyra.exe` را باز کنید. فایل‌های ویندوز امضای Authenticode ندارند و ممکن است SmartScreen هشدار بدهد. پیش از اجرا هش فایل را با `SHA256SUMS` مقایسه کنید.
